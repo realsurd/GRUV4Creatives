@@ -10,7 +10,7 @@ const Navbar = () => {
 
   return (
     <PageMaxWidth>
-      <nav className="flex justify-between items-center px-8 py-4 font-poppins text-white">
+      <nav className="z-50 absolute top-0 left-0 w-full flex items-center justify-center gap-50 px-8 py-4 font-poppins text-white bg-transparent">
         <Link href="/">
           <img
             src="https://res.cloudinary.com/du153mzwk/image/upload/v1752704831/Layer_x0020_1_amj8bj.png"
@@ -18,17 +18,17 @@ const Navbar = () => {
             width="103px"
           />
         </Link>
-        <div className="flex gap-6">
+        <div className="flex gap-8">
           {[
             { href: "/", label: "Home" },
             { href: "/about", label: "About" },
             { href: "/ourservices", label: "Services" },
-            { href: "/theteam", label: "The Team" },
+            // { href: "/theteam", label: "The Team" },
             {
               href: "/useprofessionalservices",
               label: "Use Professional Services",
             },
-            { href: "/community", label: "Join The Community" },
+            // { href: "/community", label: "Join The Community" },
             { href: "/blogs", label: "Blogs" },
             { href: "/contact", label: "Contact" },
             { href: "/login", label: "Login" },
