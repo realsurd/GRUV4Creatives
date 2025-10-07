@@ -30,7 +30,7 @@ const Navbar = () => {
             },
             // { href: "/community", label: "Join The Community" },
             { href: "/blogs", label: "Blogs" },
-            { href: "/contact", label: "Contact" },
+            // { href: "/contact", label: "Contact" },``
             { href: "/login", label: "Login" },
           ].map(({ href, label }) => (
             <Link
