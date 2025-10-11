@@ -18,7 +18,7 @@ const Navbar = () => {
             width="103px"
           />
         </Link>
-        <div className="flex gap-8">
+        <div className="flex gap-8 items-center">
           {[
             { href: "/", label: "Home" },
             { href: "/about", label: "About" },
@@ -30,6 +30,8 @@ const Navbar = () => {
             },
             // { href: "/community", label: "Join The Community" },
             { href: "/blogs", label: "Blogs" },
+            { href: "/chat", label: "Messages" },
+            { href: "/notifications", label: "Notifications" },
             // { href: "/contact", label: "Contact" },``
             { href: "/login", label: "Login" },
           ].map(({ href, label }) => (

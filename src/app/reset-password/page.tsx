@@ -1,6 +1,8 @@
+"use client";
 import PageMaxWidth from "@/components/page-max-width";
 import Link from "next/link";
 import React from "react";
+import { Auth } from "@/lib/api";
 import { FaArrowRight } from "react-icons/fa6";
 
 const ResetPassword = () => {
@@ -36,7 +38,22 @@ const ResetPassword = () => {
                 The Verification email will be sent to the mailbox. Please check
                 it.
               </p>
-              <form>
+              <form id="reset-form"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const form = e.currentTarget as HTMLFormElement;
+                  const data = new FormData(form);
+                  const email = String(data.get("email") || "");
+                  const code = String(data.get("verification-code") || "");
+                  const password = String(data.get("password") || "");
+                  try {
+                    await Auth.reset(email, code, password);
+                    window.location.href = "/login";
+                  } catch (err: any) {
+                    alert(err?.message || "Failed");
+                  }
+                }}
+              >
                 <div className="space-y-12">
                   <div className="border-b border-white/10 pb-12">
                     <div className="mt-10 flex flex-col w-full space-y-6">
@@ -80,7 +97,7 @@ const ResetPassword = () => {
               </form>
 
               <div className="mt-6">
-                <button className="w-full p-3 rounded-md bg-black text-white flex items-center justify-center gap-2">
+                <button form="reset-form" type="submit" className="w-full p-3 rounded-md bg-black text-white flex items-center justify-center gap-2">
                   Reset
                   <span>
                     <FaArrowRight />

@@ -1,6 +1,8 @@
+"use client";
 import PageMaxWidth from "@/components/page-max-width";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import { Auth } from "@/lib/api";
 
 const SignUp = () => {
   return (
@@ -30,7 +32,30 @@ const SignUp = () => {
               <h1 className="text-4xl font-bold text-[#161214] flex justify-center items-center">
                 Sign Up
               </h1>
-              <form>
+              <form id="signup-form"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const form = e.currentTarget as HTMLFormElement;
+                  const data = new FormData(form);
+                  const email = String(data.get("email") || "");
+                  const password = String(data.get("password") || "");
+                  const first_name = String(data.get("first-name") || "");
+                  const last_name = String(data.get("last-name") || "");
+                  try {
+                    await Auth.register({
+                      email,
+                      password,
+                      password_confirm: password,
+                      first_name,
+                      last_name,
+                      username: email.split("@")[0],
+                    });
+                    window.location.href = "/verify";
+                  } catch (err: any) {
+                    alert(err?.message || "Signup failed");
+                  }
+                }}
+              >
                 <div className="space-y-12">
                   <div className="border-b border-white/10 pb-12">
                     <div className="mt-10 flex flex-col w-full space-y-4">
@@ -94,7 +119,7 @@ const SignUp = () => {
               </label>
 
               <div className="mt-6">
-                <button className="w-full p-3 rounded-md bg-black text-white items-center">
+                <button form="signup-form" className="w-full p-3 rounded-md bg-black text-white items-center" type="submit">
                   Join Us
                 </button>
 

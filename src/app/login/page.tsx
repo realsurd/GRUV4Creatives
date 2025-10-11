@@ -1,6 +1,10 @@
+"use client";
 import PageMaxWidth from "@/components/page-max-width";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import { Auth } from "@/lib/api";
+import { TokenStore } from "@/lib/auth";
+import { useEffect } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 
 const Login = () => {
@@ -32,19 +36,26 @@ const Login = () => {
               <h1 className="text-4xl font-bold text-[#161214] flex justify-center items-center">
                 Sign In
               </h1>
-              <form>
+              <form id="login-form"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const form = e.currentTarget as HTMLFormElement;
+                  const data = new FormData(form);
+                  const email = String(data.get("email") || "");
+                  const password = String(data.get("password") || "");
+                  try {
+                    const res = await Auth.login({ email, password });
+                    TokenStore.set(res.token);
+                    window.dispatchEvent(new CustomEvent('toast', { detail: { message: 'Login successful', type: 'success' } }));
+                    window.location.href = "/dashboard";
+                  } catch (err: any) {
+                    window.dispatchEvent(new CustomEvent('toast', { detail: { message: 'Login failed', type: 'error' } }));
+                  }
+                }}
+              >
                 <div className="space-y-12">
                   <div className="border-b border-white/10 pb-12">
                     <div className="mt-10 flex flex-col w-full space-y-8">
-                      <input
-                        id="first-name"
-                        type="text"
-                        name="first-name"
-                        autoComplete="given-name"
-                        placeholder="Name"
-                        className="block w-full rounded-md px-3 py-1.5 placeholder:text-[#898989] placeholder:text-sm border border-[#E8E8E8] shadow-lg"
-                      />
-
                       <input
                         id="email"
                         type="email"
@@ -87,7 +98,7 @@ const Login = () => {
               </label>
 
               <div className="mt-6">
-                <button className="w-full p-3 rounded-md bg-black text-white flex items-center justify-center gap-2">
+                <button form="login-form" type="submit" className="w-full p-3 rounded-md bg-black text-white flex items-center justify-center gap-2">
                   Login
                   <span>
                     <FaArrowRight />
