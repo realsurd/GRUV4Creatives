@@ -1,4 +1,4 @@
-export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8001';
+export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
 
 function prefix(path: string) {
   return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
@@ -109,6 +109,15 @@ export const Profile = {
     });
     if (!res.ok) throw new Error(await res.text());
     return res.json();
+  },
+};
+
+export const Waitlist = {
+  async join(email: string) {
+    return api<{ message: string; email: string }>(`/api/core/waitlist/`, {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
   },
 };
 
