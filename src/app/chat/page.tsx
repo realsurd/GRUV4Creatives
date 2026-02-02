@@ -19,7 +19,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     if (!active) return;
-    Chat.messages(active).then(setMessages);
+    Chat.messages(active).then((msgs) => setMessages(msgs));
     // WebSocket join
     const base = process.env.NEXT_PUBLIC_WS_BASE || (process.env.NEXT_PUBLIC_API_BASE || '').replace(/^http/, 'ws');
     if (!base) return;

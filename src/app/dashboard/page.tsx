@@ -1,11 +1,10 @@
 "use client";
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { Dashboard } from '@/lib/api';
 import PageMaxWidth from '@/components/page-max-width';
 import { useSearchParams } from 'next/navigation';
-import { useToast } from '@/components/toast/ToastProvider';
 
-export default function DashboardPage() {
+function DashboardContent() {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -51,6 +50,14 @@ export default function DashboardPage() {
         )}
       </PageMaxWidth>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div className="text-white min-h-screen bg-black flex items-center justify-center">Loading...</div>}>
+      <DashboardContent />
+    </Suspense>
   );
 }
 

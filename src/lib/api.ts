@@ -127,7 +127,8 @@ export const Chat = {
     return Array.isArray(data) ? data : (data?.results || []);
   },
   async messages(roomId: number) {
-    return api(`/api/chat/rooms/${roomId}/messages/`);
+    const data = await api<any>(`/api/chat/rooms/${roomId}/messages/`);
+    return Array.isArray(data) ? data : (data?.results || []);
   },
   async send(roomId: number, message: string) {
     return api(`/api/chat/rooms/${roomId}/messages/`, {
